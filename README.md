@@ -1,2 +1,23 @@
 # Credit Risk Detection & Predictive Underwriting
-Project OverviewThis repository contains a machine learning pipeline designed to predict borrower default risk for digital lending platforms. By leveraging historical financial data, the system identifies high-risk profiles, enabling data-driven decision-making to minimize financial loss and optimize loan approvals.🛠️ Technical StackLanguage: Python 3.13Core Libraries: Pandas, NumPyMachine Learning: Scikit-Learn, XGBoostVisualization: Matplotlib, Seaborn🚀 Data Pipeline & Model Architecture1. Feature Engineering & PreprocessingTo ensure model accuracy, the following steps were implemented:Data Cleaning: Handled missing values through median imputation to maintain data distribution integrity.Feature Selection: Removed non-predictive administrative columns (IDs, State codes) to focus on financial behavior.Standardization: Applied StandardScaler to normalize numerical features, ensuring that variables with larger scales (e.g., Annual Income) do not disproportionately influence the model.2. Predictive Modeling (XGBoost)The core engine utilizes an XGBoost Classifier optimized for sensitivity:Threshold Management: The classification threshold was set to 0.3.Strategic Rationale: In credit risk, the cost of a False Negative (missing a defaulter) is significantly higher than a False Positive (wrongly flagging a safe borrower). Lowering the threshold increases the detection of high-risk individuals.Key Predictors: Debt-to-Income (DTI), Revolving Utilization, and FICO scores were identified as the most significant drivers of risk.📊 Risk Categorization FrameworkThe model segments borrowers into three distinct risk tiers based on their predicted probability of default ($P$):Risk TierProbability RangeActionable StrategyTier 1 (Low)$P < 0.20$Automated Approval; Competitive Interest RatesTier 2 (Medium)$0.20 \leq P \leq 0.50$Manual Underwriting; Enhanced VerificationTier 3 (High)$P > 0.50$Rejection or Collateral-Backed Loan Only💡 Recommended Policy InterventionThe "30/75" Financial Safety Valve:Mechanism: Automatic loan principal caps and interest rate adjustments for any applicant exceeding 30% Debt-to-Income or 75% Credit Utilization.Quantified Impact: By implementing this automated trigger, the platform can reduce total exposure to default-prone segments by an estimated 25-30% while maintaining revenue from low-risk tiers.🤖 AI Transparency & ValidationGenerative AI was utilized to assist in:Code Debugging: Resolving DTypePromotionError and ValueError during data scaling.Pipeline Optimization: Structuring the feature importance mapping logic.Validation: All AI-assisted code was manually verified against the dataset's ground truth to ensure the 68% accuracy baseline and recall targets were met.📂 Repository Structure
+Project Overview<br>
+This repository presents a machine learning-based approach to credit risk management. By analyzing historical financial data and borrower behavior, the system predicts the probability of default, enabling platforms to maintain market integrity and minimize capital loss through proactive underwriting.<br>
+
+Methodology & Strategy<br>
+1. Data Integrity & Preparation
+The foundation of the model relies on a clean, standardized data pipeline.
+
+Feature Refinement: Irrelevant administrative data (IDs, regional codes) were removed to prevent noise.
+
+Missing Value Strategy: Utilized median imputation to handle data gaps without skewing the overall distribution.
+
+Normalization: Applied Z-score standardization to ensure that high-value features (like Annual Income) do not overshadow critical binary or small-scale features.
+
+2. The Predictive Engine
+The system utilizes an XGBoost classification model, specifically tuned for the financial sector’s unique costs.
+
+Sensitivity Tuning: The model uses a custom probability threshold of 0.3.
+
+The Goal: In credit risk, missing a potential defaulter is far more costly than a false alarm. This lower threshold increases the Recall for high-risk individuals, acting as an early-warning system.
+
+Key Drivers: Analysis identified Debt-to-Income (DTI), Credit Utilization, and FICO scores as the primary indicators of potential default.
+
